@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Hifzhan & Triana</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fdfaf5;
+            color: #4a4a4a;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-signature {
+            font-family: 'Great Vibes', cursive;
+        }
+        .bg-champagne {
+            background-color: #f7e7ce;
+        }
+        .text-gold {
+            color: #bfa37e;
+        }
+        .bg-gold {
+            background-color: #bfa37e;
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdfaf5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bfa37e;
+            border-radius: 10px;
+        }
+        /* Music Disk Rotation */
+        @keyframes rotate-disk {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-disk {
+            animation: rotate-disk 5s linear infinite;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Overlay Undangan (Buka Undangan) -->
+    <div id="welcome-screen" class="fixed inset-0 z-[100] flex items-center justify-center bg-stone-900 transition-transform duration-1000">
+        <div class="text-center text-white p-6" data-aos="fade-up">
+            <p class="uppercase tracking-[0.3em] text-sm mb-4">The Wedding Of</p>
+            <h1 class="font-serif text-5xl mb-6">Hifzhan & Triana</h1>
+            <p class="mb-8 italic">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <div class="text-2xl font-semibold mb-8" id="guest-name">Tamu Undangan</div>
+            <button onclick="openInvitation()" class="px-8 py-3 bg-gold hover:bg-opacity-80 transition-all rounded-full text-white tracking-widest uppercase text-xs">
+                Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="wedding-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-toggle" onclick="toggleMusic()" class="fixed bottom-6 right-6 z-50 p-3 bg-white/80 rounded-full shadow-lg border border-gold hidden">
+        <div id="music-icon" class="text-gold">
+            <i data-lucide="music"></i>
+        </div>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://lh3.googleusercontent.com/d/1GQfBlaOWx11NpGSqftFcmTk9sNUdWELp" alt="Hero Image" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+        <div class="relative z-10 text-center text-white px-4">
+            <p class="uppercase tracking-[0.5em] text-sm mb-4" data-aos="fade-down">The Wedding of</p>
+            <h1 class="font-serif text-6xl md:text-8xl mb-4" data-aos="zoom-in" data-aos-delay="200">Hifzhan & Triana</h1>
+            <p class="text-xl md:text-2xl font-light italic" data-aos="fade-up" data-aos-delay="400">14 Maret 2027</p>
+        </div>
+    </section>
+
+    <!-- Ayat Suci / Pembuka -->
+    <section class="py-20 px-6 text-center bg-stone-50">
+        <div class="max-w-3xl mx-auto" data-aos="fade-up">
+            <i data-lucide="heart" class="mx-auto text-gold mb-6"></i>
+            <p class="italic text-lg text-gray-600 mb-8 leading-relaxed">
+                "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+            </p>
+            <p class="font-semibold text-gold font-serif text-xl">(QS. Ar-Rum: 21)</p>
+        </div>
+    </section>
+
+    <!-- Mempelai Profile -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-serif text-4xl mb-2">Kedua Mempelai</h2>
+                <p class="text-gray-500 italic">Maha Suci Allah yang telah menciptakan mahluk-Nya berpasang-pasangan.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <!-- Pria -->
+                <div class="text-center" data-aos="fade-right">
+                    <div class="relative inline-block mb-8">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-gold p-2">
+                            <img src="https://lh3.googleusercontent.com/d/1qSk_VN1TFb4v9Tyw8DsE7wxuUmZsc2YU" alt="Mempelai Pria" class="w-full h-full object-cover rounded-full">
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-3xl mb-2">Mohamad Hifzhan Qardhowi, S.H</h3>
+                    <p class="text-gold font-semibold mb-4">Putra Ke-2</p>
+                    <p class="text-gray-600">Bpk. Hi Abjan Jauhar, S.Ag <br> & <br> Ibu Hj. Kalsum Djalaludin</p>
+                </div>
+
+                <!-- Wanita -->
+                <div class="text-center" data-aos="fade-left">
+                    <div class="relative inline-block mb-8">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-gold p-2">
+                            <img src="https://lh3.googleusercontent.com/d/1mmwUaSKSl3RLyQmhG1lUhNyyS_57CCmA" alt="Mempelai Wanita" class="w-full h-full object-cover rounded-full">
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-3xl mb-2">Triana Widya</h3>
+                    <p class="text-gold font-semibold mb-4">Putri Ke-3</p>
+                    <p class="text-gray-600">Bpk. Abdurrahman Alkaff <br> & <br> Ibu Ifon</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cerita Cinta (Our Story) -->
+    <section class="py-20 px-6 bg-champagne bg-opacity-30">
+        <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+            <h2 class="font-serif text-4xl mb-8 text-gold">Cerita Cinta Kami</h2>
+            <div class="glass-morphism p-8 md:p-12 rounded-3xl shadow-sm italic leading-loose text-lg text-gray-700">
+                "Awal Mula pertemuan kami sewaktu Bersekolah di MAN 1 Palu, yang tadinya hanya hubungan antar senior osis dan seorang siswa baru, berubah menjadi perjalanan cinta yang sangat menarik, dan saling menguatkan, hingga tibalah saatnya kami harus megukir cerita asmara ini dalam sebuah ikatan suci yang penuh kasih sayang dan Insya Allah senantiasa dirahmati dan diridhoi oleh Allah Swt. Aamiin..."
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="py-20 px-6 relative overflow-hidden bg-stone-900 text-white text-center">
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <h2 class="font-serif text-3xl md:text-4xl mb-12" data-aos="fade-down">Menuju Hari Bahagia</h2>
+            <div class="grid grid-cols-4 gap-4" id="countdown" data-aos="zoom-in">
+                <div class="flex flex-col p-4 bg-white/10 rounded-xl backdrop-blur-md">
+                    <span id="days" class="text-3xl md:text-5xl font-serif mb-1">00</span>
+                    <span class="text-[10px] uppercase tracking-widest">Hari</span>
+                </div>
+                <div class="flex flex-col p-4 bg-white/10 rounded-xl backdrop-blur-md">
+                    <span id="hours" class="text-3xl md:text-5xl font-serif mb-1">00</span>
+                    <span class="text-[10px] uppercase tracking-widest">Jam</span>
+                </div>
+                <div class="flex flex-col p-4 bg-white/10 rounded-xl backdrop-blur-md">
+                    <span id="minutes" class="text-3xl md:text-5xl font-serif mb-1">00</span>
+                    <span class="text-[10px] uppercase tracking-widest">Menit</span>
+                </div>
+                <div class="flex flex-col p-4 bg-white/10 rounded-xl backdrop-blur-md">
+                    <span id="seconds" class="text-3xl md:text-5xl font-serif mb-1">00</span>
+                    <span class="text-[10px] uppercase tracking-widest">Detik</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detail Acara -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-1 gap-8 max-w-2xl mx-auto">
+                <div class="glass-morphism p-10 rounded-3xl text-center border-t-4 border-gold shadow-xl" data-aos="flip-left">
+                    <i data-lucide="calendar" class="mx-auto text-gold mb-4 w-12 h-12"></i>
+                    <h3 class="font-serif text-3xl mb-4">Akad Nikah</h3>
+                    <div class="h-px w-20 bg-gold mx-auto mb-6"></div>
+                    <p class="text-xl font-semibold mb-2">Minggu, 14 Maret 2027</p>
+                    <p class="mb-6">Pukul 09:00 WITA - Selesai</p>
+                    
+                    <i data-lucide="map-pin" class="mx-auto text-gold mb-4 w-8 h-8"></i>
+                    <p class="font-semibold mb-2">Masjid Raya Baitul Khairaat Sulteng</p>
+                    <p class="text-sm text-gray-500 mb-8">Jl. Jaelangkara, Kota Palu, Sulawesi Tengah</p>
+                    
+                    <a href="https://maps.app.goo.gl/tsomQDvhWmeUTKjZA" target="_blank" class="inline-flex items-center gap-2 px-6 py-2 bg-gold text-white rounded-full hover:bg-opacity-80 transition-all text-sm uppercase tracking-widest">
+                        <i data-lucide="navigation" class="w-4 h-4"></i> Petunjuk Lokasi
+                    </a>
+                </div>
+            </div>
+
+            <!-- Google Maps Iframe -->
+            <div class="mt-12 rounded-3xl overflow-hidden shadow-lg h-96 border-4 border-white" data-aos="fade-up">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.289437146522!2d119.8524675!3d-0.8872338!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d8bedd16f6b0f0b%3A0x6a0a09e6c6c6c6c6!2sMasjid%20Raya%20Baitul%20Khairaat!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-20 px-6 bg-stone-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="font-serif text-4xl mb-4">Galeri Momen</h2>
+                <div class="h-px w-24 bg-gold mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="overflow-hidden rounded-xl h-64 shadow-md" data-aos="zoom-in">
+                    <img src="https://lh3.googleusercontent.com/d/15NenEe87F8zb9FiNEGQOMHrgP_FonxSs" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-xl h-64 shadow-md" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://lh3.googleusercontent.com/d/1bIePZFeTPO-007bMTAOUz8PmCeK_GQwC" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-xl h-64 shadow-md" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://lh3.googleusercontent.com/d/16UcKA_A6KyJaHh-FGMHWDm8Af0KI3ZxP" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-xl h-64 shadow-md" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://lh3.googleusercontent.com/d/18ysuHtiWc6UzXgpoWZBhJnvELmW6xj9E" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP & Wishes -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
+            <!-- RSVP Form -->
+            <div data-aos="fade-right">
+                <h2 class="font-serif text-3xl mb-6">Konfirmasi Kehadiran</h2>
+                <form onsubmit="event.preventDefault(); alert('Terima kasih atas konfirmasi Anda!');" class="space-y-4">
+                    <div>
+                        <label class="block text-sm mb-2 text-gray-600">Nama Lengkap</label>
+                        <input type="text" placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-lg border border-stone-200 focus:outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <label class="block text-sm mb-2 text-gray-600">Kehadiran</label>
+                        <select class="w-full px-4 py-3 rounded-lg border border-stone-200 focus:outline-none focus:border-gold">
+                            <option value="hadir">Hadir</option>
+                            <option value="ragu">Masih Ragu</option>
+                            <option value="tidak">Tidak Hadir</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-gold text-white rounded-lg hover:bg-opacity-80 transition-all font-semibold uppercase tracking-widest text-sm">Kirim RSVP</button>
+                </form>
+            </div>
+
+            <!-- Wishes -->
+            <div data-aos="fade-left">
+                <h2 class="font-serif text-3xl mb-6">Ucapan & Doa</h2>
+                <div class="bg-white p-6 rounded-2xl shadow-inner border border-stone-100 max-h-80 overflow-y-auto space-y-4">
+                    <p class="italic text-gray-600 leading-relaxed text-sm">
+                        "Mohon do'anya agar pernikahan yang kami bangun, menjadi sebuah keluarga yang sakinah, mawaddah, dan warahmah hingga kelak hanya ajal yang dapat memisahkan kami berdua, Aamiin Yarabb..."
+                    </p>
+                    <div class="h-px w-full bg-stone-100"></div>
+                    <!-- Sample Messages -->
+                    <div class="space-y-3">
+                        <div class="text-sm">
+                            <p class="font-bold">Ahmad Fauzi</p>
+                            <p class="text-gray-500">Selamat Hifzhan dan Triana! Semoga menjadi keluarga yang sakinah.</p>
+                        </div>
+                        <div class="text-sm">
+                            <p class="font-bold">Siti Aminah</p>
+                            <p class="text-gray-500">Bahagia selalu sampai kakek nenek. Aamiin.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <textarea placeholder="Tulis ucapan selamat Anda..." class="w-full px-4 py-3 rounded-lg border border-stone-200 focus:outline-none focus:border-gold text-sm h-24 mb-2"></textarea>
+                    <button class="px-6 py-2 bg-stone-800 text-white rounded-lg text-sm uppercase tracking-wider">Kirim Ucapan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Gift -->
+    <section class="py-20 px-6 bg-champagne bg-opacity-30 text-center">
+        <div class="max-w-2xl mx-auto" data-aos="zoom-in">
+            <h2 class="font-serif text-4xl mb-4">Wedding Gift</h2>
+            <p class="text-gray-600 mb-10">Kehadiran Bapak/Ibu/Saudara/i adalah kado terindah, namun jika ingin memberikan tanda kasih, silakan melalui saluran berikut:</p>
+            
+            <div class="glass-morphism p-8 rounded-3xl inline-block w-full max-w-sm border-2 border-gold shadow-lg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Central_Asia.svg/1200px-Bank_Central_Asia.svg.png" alt="BCA" class="h-8 mx-auto mb-6">
+                <p class="text-xl font-bold tracking-widest mb-2" id="acc-number">5575017328</p>
+                <p class="text-gray-500 mb-6 uppercase text-sm">a.n Mohamad Hifzhan Qardhowi</p>
+                <button onclick="copyToClipboard('5575017328')" class="px-6 py-2 bg-gold text-white rounded-full text-xs uppercase tracking-widest hover:scale-105 transition-all">
+                    Salin Rekening
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 text-center bg-stone-900 text-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="font-signature text-5xl text-gold mb-6">Hifzhan & Triana</h2>
+            <p class="text-sm tracking-widest uppercase mb-8">Terima Kasih Atas Doa Restunya</p>
+            <p class="text-xs text-stone-500">© 2027 Digital Wedding Invitation. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // AOS Init
+        AOS.init({
+            duration: 1200,
+            once: true,
+            offset: 100
+        });
+
+        // Lucide Icons Init
+        lucide.createIcons();
+
+        // Music Player Logic
+        const music = document.getElementById('wedding-music');
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        let isPlaying = false;
+
+        function openInvitation() {
+            const welcome = document.getElementById('welcome-screen');
+            welcome.style.transform = 'translateY(-100%)';
+            
+            // Show music button and start music
+            musicToggle.classList.remove('hidden');
+            toggleMusic();
+            
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.classList.remove('animate-disk');
+            } else {
+                music.play().catch(e => console.log("User interaction needed for audio"));
+                musicIcon.classList.add('animate-disk');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Countdown Logic
+        const targetDate = new Date("2027-03-14T09:00:00").getTime();
+
+        const countdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(countdown);
+                document.getElementById("countdown").innerHTML = "<p class='text-2xl w-full'>Acara Telah Dimulai!</p>";
+            }
+        }, 1000);
+
+        // Copy to clipboard fallback for iFrames
+        function copyToClipboard(text) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = 'BERHASIL DISALIN';
+            setTimeout(() => {
+                btn.innerText = originalText;
+            }, 2000);
+        }
+
+        // Handle guest name from URL
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const guest = urlParams.get('to');
+            if (guest) {
+                document.getElementById('guest-name').innerText = guest;
+            }
+            // Prevent initial scroll
+            document.body.style.overflow = 'hidden';
+        };
+    </script>
+</body>
+</html>
